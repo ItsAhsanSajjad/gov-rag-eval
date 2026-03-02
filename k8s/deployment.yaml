@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gov-rag-eval
+  labels:
+    app: gov-rag-eval
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: gov-rag-eval
+  template:
+    metadata:
+      labels:
+        app: gov-rag-eval
+    spec:
+      containers:
+        - name: api
+          image: gov-rag-eval:latest
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
